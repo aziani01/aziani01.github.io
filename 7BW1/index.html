@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web de Achraf</title>
+  <title>Web de Achraf - Docking HBP</title>
   
   <!-- Bootstrap 5, FontAwesome y Google Fonts -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   
   <style>
     body {
@@ -87,31 +87,45 @@
     /* Contenedores y estilos propios de la página */
     .content-box {
       background: white;
-      padding: 25px;
+      padding: 35px;
       border-radius: 20px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
       margin-top: 24px;
+      margin-bottom: 40px;
     }
     body[data-bs-theme="dark"] .content-box {
       background: #2c2c2c;
       box-shadow: 0 4px 20px rgba(255,255,255,0.05);
     }
-    body[data-bs-theme="dark"] .card, 
-    body[data-bs-theme="dark"] video {
-      box-shadow: 0 4px 20px rgba(255,255,255,0.05);
+    
+    .section-title {
+      color: #0d6efd;
+      font-weight: 700;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #e9ecef;
+      padding-bottom: 5px;
+    }
+    body[data-bs-theme="dark"] .section-title {
+      color: #6ea8fe;
+      border-bottom: 2px solid #444;
     }
 
-    h1, h3 {
+    h1, h2, h3 {
       text-align: center;
       margin: 20px 0;
     }
 
-    .video-wrap video {
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      border-radius: 12px;
+    .info-card {
+      background-color: #f8f9fa;
+      border-left: 4px solid #0d6efd;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    body[data-bs-theme="dark"] .info-card {
+      background-color: #343a40;
+      border-left: 4px solid #6ea8fe;
     }
   </style>
 </head>
@@ -156,7 +170,7 @@
               <i class="fa-solid fa-folder-open me-1"></i> Contaminació i Salut al Baix Llobregat
             </a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="proj3Dropdown">
-              <li><a class="dropdown-item" href="https://aziani01.github.io/contaminació"><i class="fa-solid fa-head-side-mask me-1"></i> Contaminació i Salut Respiratòria a El Prat (Sagnier)</a></li>
+              <li><a class="dropdown-item" href="https://aziani01.github.io/contaminació"><i class="fa-solid fa-head-side-mask me-1"></i> Contaminació i Salut Respiratòria a El Prat</a></li>
               <li><a class="dropdown-item" href="https://aziani01.github.io/epi"><i class="fa-solid fa-head-side-mask me-1"></i> Environmental Epidemiological Analysis</a></li>
               <li><a class="dropdown-item" href="https://aziani01.github.io/dlnm"><i class="fa-solid fa-smog me-1"></i> Distributed Lag Non-linear Models</a></li>
               <li><a class="dropdown-item" href="https://aziani01.github.io/epidemiologia"><i class="fa-solid fa-industry me-1"></i> Resultats de El Prat (Sagnier)</a></li>
@@ -200,16 +214,57 @@
   </nav>
   <!-- ==================== FIN NAVBAR ==================== -->
 
-  <!-- Contenido -->
-  <div class="container content-box text-center">
-    <h2>hiperplasia benigna de próstata (HBP)</h2>
-    <h3>Proteïna principal i el seu farmac natural </h3>
+  <!-- Contenido Principal -->
+  <div class="container content-box text-start">
     
-    <p class="mb-0">La proteïna diana: És l'enzim 5-alfa reductasa tipus 2 (SRD5A2).
-     És la proteïna del cos humà sobre la qual actuen tant el medicament sintètic com el natural.
-     Què mostra exactament el fitxer 7BW1: Conté l'estructura en 3D d'aquesta proteïna diana humana (5-alfa reductasa tipus 2) unida a la finasterida (el fàrmac sintètic) al lloc actiu.
-     Com relacionar-ho amb el fàrmac natural: El compost natural principal (beta-sitosterol, codi de lligand A1LXL) té com a objectiu exactament aquesta mateixa proteïna diana (7BW1),
-    intentant ocupar la mateixa butxaca o lloc actiu per bloquejar-la.</p>
+    <h2 class="text-center mb-4">Hiperplàsia Benigna de Pròstata (HBP) i Estudi de Docking</h2>
+
+    <!-- Secció 1: Context -->
+    <h4 class="section-title"><i class="fa-solid fa-dna me-2"></i> 1. La proteïna diana i els seus fàrmacs</h4>
+    <p><strong>La proteïna diana:</strong> És l'enzim 5-alfa reductasa tipus 2 (SRD5A2). És la proteïna del cos humà sobre la qual actuen tant el medicament sintètic com el natural.</p>
+    <p><strong>Què mostra exactament el fitxer PDB 7BW1:</strong> Conté l'estructura en 3D d'aquesta proteïna diana humana unida a la <em>finasterida</em> (el fàrmac sintètic) al seu lloc actiu.</p>
+    <p><strong>El compost natural:</strong> El compost principal (beta-sitosterol, codi de lligand A1LXL) té com a objectiu exactament aquesta mateixa proteïna diana (7BW1). Intenta ocupar la mateixa butxaca (lloc actiu) per bloquejar-la, competint així amb la funció que fa el fàrmac sintètic.</p>
+
+    <!-- Secció 2: Docking i Redocking -->
+    <h4 class="section-title"><i class="fa-solid fa-cubes me-2"></i> 2. Què és el Docking i el Redocking?</h4>
+    <ul>
+      <li><strong>Docking Molecular:</strong> És una simulació informàtica que prediu com "encaixarà" una molècula (com el beta-sitosterol) dins del lloc actiu de la proteïna (7BW1). Busca la posició més estable.</li>
+      <li><strong>Redocking (Re-acoblament):</strong> Serveix per validar que el nostre experiment informàtic és fiable. Consisteix a agafar la molècula que ja sabem com s'uneix a la realitat (la finasterida dins del fitxer 7BW1), extreure-la digitalment i demanar al programa que la torni a encaixar. Si el programa la col·loca exactament en la mateixa posició que en la realitat geomètrica (estructura cristal·litzada), confirmem que el mètode de càlcul és precís.</li>
+    </ul>
+
+    <!-- Secció 3: Energies -->
+    <h4 class="section-title"><i class="fa-solid fa-bolt me-2"></i> 3. Nivells d'Energia (Afinitat d'unió)</h4>
+    <p>En el docking, l'energia d'unió es mesura en kcal/mol. <strong>Com més negatiu és el valor, més forta i estable és la unió</strong> entre el fàrmac i la proteïna.</p>
+    <div class="info-card">
+      <ul class="mb-0">
+        <li><strong>Finasterida (Sintètic):</strong> Té una energia d'unió aproximada de <strong>-9.6 a -11.2 kcal/mol</strong>. Forma enllaços molt forts (covalents i ponts d'hidrogen), "soldant-se" a l'enzim de forma gairebé irreversible.</li>
+        <li><strong>Beta-sitosterol (Natural):</strong> Té una energia d'unió de <strong>-7.0 a -9.5 kcal/mol</strong>. Es fixa al lloc actiu ocupant espai mitjançant interaccions hidrofòbiques (lipídiques). És una unió efectiva, però menys potent i més reversible que la del fàrmac de laboratori.</li>
+      </ul>
+    </div>
+
+    <!-- Secció 4: Mecanisme -->
+    <h4 class="section-title"><i class="fa-solid fa-gears me-2"></i> 4. Mecanisme d'Acció: Com frena la malaltia (HBP)?</h4>
+    <p>L'objectiu de bloquejar aquesta proteïna (5-alfa reductasa) és aturar el creixement de la pròstata mitjançant aquest procés:</p>
+    <ol>
+      <li>En condicions normals, aquest enzim agafa la testosterona i la converteix en <strong>DHT (Dihidrotestosterona)</strong>, l'hormona que fa créixer la pròstata.</li>
+      <li>Al fer el <em>docking</em> (unió) amb el fàrmac (finasterida o beta-sitosterol), el lloc actiu de l'enzim queda tapat.</li>
+      <li>Sense l'enzim funcionant, els nivells de DHT cauen en picat.</li>
+      <li>Sense el seu "combustible" (la DHT), la pròstata deixa de créixer i, amb el temps, <strong>s'encongeix</strong>.</li>
+      <li>En fer-se més petita la pròstata, deixa de collar la uretra, permetent que el pacient pugui orinar amb normalitat i alleujant els símptomes de la HBP.</li>
+    </ol>
+
+    <!-- Secció 5: Codi Futur -->
+    <h4 class="section-title"><i class="fa-solid fa-file-code me-2"></i> 5. Per a què servirà el codi de càlcul d'energia?</h4>
+    <p>El codi de programació (ja sigui en Python, R o bash usant eines com AutoDock Vina) que es desenvoluparà per a aquest projecte tindrà una funció clau:</p>
+    <ul>
+      <li><strong>Automatitzar el procés:</strong> En lloc de fer els càlculs a màquina d'un en un, el codi permetrà carregar els lligands, preparar la proteïna i executar el docking de forma automatitzada.</li>
+      <li><strong>Càlcul precís (Scoring):</strong> El script aplicarà un algoritme matemàtic que sumarà forces de repulsió i atracció (enllaços d'hidrogen, forces de Van der Waals, etc.) per retornar-nos el valor exacte en <em>kcal/mol</em>.</li>
+      <li><strong>Comparació eficient:</strong> Permetrà extreure i comparar de forma ràpida els resultats d'energia (ΔG) del fàrmac sintètic vs el compost natural per extreure'n conclusions empíriques basades en dades.</li>
+    </ul>
+
+    <div class="text-end text-muted mt-4" style="font-size: 0.85rem;">
+      <em>Fonts consultades: Protein Data Bank (PDB) & National Library of Medicine USA.</em>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>

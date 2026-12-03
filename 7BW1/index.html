@@ -127,6 +127,13 @@
       background-color: #343a40;
       border-left: 4px solid #6ea8fe;
     }
+
+    .apa-reference {
+      padding-left: 2rem;
+      text-indent: -2rem;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
   </style>
 </head>
 <body data-bs-theme="light">
@@ -221,50 +228,68 @@
 
     <!-- Secció 1: Context -->
     <h4 class="section-title"><i class="fa-solid fa-dna me-2"></i> 1. La proteïna diana i els seus fàrmacs</h4>
-    <p><strong>La proteïna diana:</strong> És l'enzim 5-alfa reductasa tipus 2 (SRD5A2). És la proteïna del cos humà sobre la qual actuen tant el medicament sintètic com el natural.</p>
-    <p><strong>Què mostra exactament el fitxer PDB 7BW1:</strong> Conté l'estructura en 3D d'aquesta proteïna diana humana unida a la <em>finasterida</em> (el fàrmac sintètic) al seu lloc actiu.</p>
-    <p><strong>El compost natural:</strong> El compost principal (beta-sitosterol, codi de lligand A1LXL) té com a objectiu exactament aquesta mateixa proteïna diana (7BW1). Intenta ocupar la mateixa butxaca (lloc actiu) per bloquejar-la, competint així amb la funció que fa el fàrmac sintètic.</p>
+    <p><strong>La proteïna diana:</strong> És l'enzim 5-alfa reductasa tipus 2 (SRD5A2), una proteïna transmembrana dependent del cofactor NADPH sobre la qual actuen tant el medicament sintètic com el natural.</p>
+    <p><strong>Què mostra exactament el fitxer PDB 7BW1:</strong> Conté l'estructura cristal·litzada en 3D d'aquesta proteïna diana humana unida a la <em>finasterida</em> (el fàrmac sintètic) al seu lloc actiu.</p>
+    <p><strong>El compost natural:</strong> El compost natural principal (<strong>beta-sitosterol</strong>, codi de lligand A1LXL), juntament amb altres fitoesterols estructurals com l'<em>estigmasterol</em> i el <em>campesterol</em>, comparteixen un nucli d'esterà molt similar al de la testosterona. El seu objectiu és ocupar la mateixa butxaca (lloc actiu) de la proteïna 7BW1 per bloquejar-la, competint així amb la funció dels inhibidors sintètics (finasterida o dutasterida).</p>
+
+    <!-- Imatge 7bw1.png -->
+    <div class="text-center my-4">
+      <img src="7bw1.png" alt="Estructures moleculars i mecanisme de la 5-alfa reductasa" class="img-fluid rounded shadow" style="max-width: 100%; height: auto;">
+      <p class="text-muted mt-2" style="font-size: 0.85rem;">Conversió de la testosterona en dihidrotestosterona per la 5-alfa reductasa i estructures químiques dels inhibidors sintètics i naturals (Buț et al., 2024).</p>
+    </div>
 
     <!-- Secció 2: Docking i Redocking -->
-    <h4 class="section-title"><i class="fa-solid fa-cubes me-2"></i> 2. Què és el Docking i el Redocking?</h4>
+    <h4 class="section-title"><i class="fa-solid fa-cubes me-2"></i> 2. Docking, Redocking i els 4 punts d'unió detectats</h4>
     <ul>
-      <li><strong>Docking Molecular:</strong> És una simulació informàtica que prediu com "encaixarà" una molècula (com el beta-sitosterol) dins del lloc actiu de la proteïna (7BW1). Busca la posició més estable.</li>
-      <li><strong>Redocking (Re-acoblament):</strong> Serveix per validar que el nostre experiment informàtic és fiable. Consisteix a agafar la molècula que ja sabem com s'uneix a la realitat (la finasterida dins del fitxer 7BW1), extreure-la digitalment i demanar al programa que la torni a encaixar. Si el programa la col·loca exactament en la mateixa posició que en la realitat geomètrica (estructura cristal·litzada), confirmem que el mètode de càlcul és precís.</li>
+      <li><strong>Docking Molecular:</strong> És una simulació informàtica que prediu com encaixarà una molècula (com el beta-sitosterol) dins de la proteïna (7BW1), buscant la posició geomètricament i energèticament més estable.</li>
+      <li><strong>Redocking (Re-acoblament):</strong> Serveix per validar que el nostre experiment informàtic és fiable. Consisteix a extreure digitalment la finasterida que ja ve unida al fitxer 7BW1 i tornar-la a encaixar amb el programa. Si el programari la col·loca exactament en la mateixa posició que en l'estructura cristal·litzada real, confirmem que el mètode de càlcul és precís.</li>
+      <li><strong>Els 4 punts de docking de la proteïna:</strong> En inspeccionar la superfície i les cavitats internes de la 5-alfa reductasa tipus 2, hem observat que presenta <strong>4 punts o cavitats de docking diferents</strong>. Un d'aquests punts correspon al lloc actiu catalític principal (on intervenen aminoàcids clau com <em>Tyr91</em>, <em>Glu57</em> i <em>Arg114</em> juntament amb el NADPH), mentre que els altres tres són butxaques secundàries que també avaluarem per comprovar en quina regió presenta més afinitat el beta-sitosterol.</li>
     </ul>
 
     <!-- Secció 3: Energies -->
     <h4 class="section-title"><i class="fa-solid fa-bolt me-2"></i> 3. Nivells d'Energia (Afinitat d'unió)</h4>
-    <p>En el docking, l'energia d'unió es mesura en kcal/mol. <strong>Com més negatiu és el valor, més forta i estable és la unió</strong> entre el fàrmac i la proteïna.</p>
+    <p>En el docking, l'energia lliure de Gibbs (&Delta;G) es mesura en kcal/mol. <strong>Com més negatiu és el valor, més forta i estable és la unió</strong> entre el fàrmac i la proteïna:</p>
     <div class="info-card">
       <ul class="mb-0">
-        <li><strong>Finasterida (Sintètic):</strong> Té una energia d'unió aproximada de <strong>-9.6 a -11.2 kcal/mol</strong>. Forma enllaços molt forts (covalents i ponts d'hidrogen), "soldant-se" a l'enzim de forma gairebé irreversible.</li>
-        <li><strong>Beta-sitosterol (Natural):</strong> Té una energia d'unió de <strong>-7.0 a -9.5 kcal/mol</strong>. Es fixa al lloc actiu ocupant espai mitjançant interaccions hidrofòbiques (lipídiques). És una unió efectiva, però menys potent i més reversible que la del fàrmac de laboratori.</li>
+        <li><strong>Inhibidors sintètics (Finasterida / Dutasterida):</strong> Tenen una energia d'unió d'entre <strong>-9.6 i -11.2 kcal/mol</strong> (-10.4 kcal/mol per a la dutasterida segons Buț et al., 2024). Formen enllaços molt forts (ponts d'hidrogen amb <em>Glu57</em> i <em>Tyr91</em> i un aducte covalent amb el NADPH), fixant-se a l'enzim de manera irreversible.</li>
+        <li><strong>Beta-sitosterol (Natural):</strong> Obté una energia d'unió d'entre <strong>-7.0 i -9.5 kcal/mol</strong> (valors propers als de l'estigmasterol amb -9.6 kcal/mol i el campesterol amb -9.2 kcal/mol). Es fixa al lloc actiu mitjançant interaccions hidrofòbiques (amb residus com <em>Leu20</em>, <em>Phe118</em> i <em>Phe223</em>) i un pont d'hidrogen feble amb <em>Glu57</em>.</li>
       </ul>
     </div>
+    <p><strong>Diferència entre simulació estàtica i comportament real:</strong> Tot i que les energies de docking dels fitoesterols s'acosten a les dels fàrmacs sintètics, estudis de dinàmica molecular (100 ns) i assajos <em>in vitro</em> demostren que el beta-sitosterol té més mobilitat dins la butxaca (RMSD &gt; 3 &Aring;) i no forma enllaços covalents. Això fa que la seva potència inhibidora sigui menor, actuant al rang micromolar (IC<sub>50</sub> = 3.24 &mu;M) enfront del rang nanomolar dels fàrmacs sintètics (IC<sub>50</sub> = 4.88 nM per a la dutasterida), tot i ser el fitoesterol més estable i eficaç dels estudiats.</p>
 
     <!-- Secció 4: Mecanisme -->
     <h4 class="section-title"><i class="fa-solid fa-gears me-2"></i> 4. Mecanisme d'Acció: Com frena la malaltia (HBP)?</h4>
     <p>L'objectiu de bloquejar aquesta proteïna (5-alfa reductasa) és aturar el creixement de la pròstata mitjançant aquest procés:</p>
     <ol>
-      <li>En condicions normals, aquest enzim agafa la testosterona i la converteix en <strong>DHT (Dihidrotestosterona)</strong>, l'hormona que fa créixer la pròstata.</li>
+      <li>En condicions normals, aquest enzim agafa la testosterona i la converteix en <strong>DHT (Dihidrotestosterona)</strong>, l'hormona que estimula el creixement de les cèl·lules de la pròstata.</li>
       <li>Al fer el <em>docking</em> (unió) amb el fàrmac (finasterida o beta-sitosterol), el lloc actiu de l'enzim queda tapat.</li>
-      <li>Sense l'enzim funcionant, els nivells de DHT cauen en picat.</li>
+      <li>Sense l'enzim funcionant, els nivells de DHT a la pròstata cauen en picat.</li>
       <li>Sense el seu "combustible" (la DHT), la pròstata deixa de créixer i, amb el temps, <strong>s'encongeix</strong>.</li>
-      <li>En fer-se més petita la pròstata, deixa de collar la uretra, permetent que el pacient pugui orinar amb normalitat i alleujant els símptomes de la HBP.</li>
+      <li>En fer-se més petita la pròstata, deixa de collar la uretra, permetent que el pacient pugui orinar amb normalitat i alleujant els símptomes de la HBP. En el cas del beta-sitosterol, l'alleujament clínic es reforça per una acció sinèrgica antiinflamatòria i antioxidant.</li>
     </ol>
 
-    <!-- Secció 5: Codi Futur -->
-    <h4 class="section-title"><i class="fa-solid fa-file-code me-2"></i> 5. Per a què servirà el codi de càlcul d'energia?</h4>
-    <p>El codi de programació (ja sigui en Python, R o bash usant eines com AutoDock Vina) que es desenvoluparà per a aquest projecte tindrà una funció clau:</p>
+    <!-- Secció 5: Eines i Codi Futur -->
+    <h4 class="section-title"><i class="fa-solid fa-file-code me-2"></i> 5. Eines de simulació i utilitat del codi de càlcul</h4>
+    <p>Per dur a terme tot el procés computacional i calcular les energies d'unió als 4 punts detectats de la proteïna, utilitzarem un entorn bioinformàtic específic:</p>
     <ul>
-      <li><strong>Automatitzar el procés:</strong> En lloc de fer els càlculs a màquina d'un en un, el codi permetrà carregar els lligands, preparar la proteïna i executar el docking de forma automatitzada.</li>
-      <li><strong>Càlcul precís (Scoring):</strong> El script aplicarà un algoritme matemàtic que sumarà forces de repulsió i atracció (enllaços d'hidrogen, forces de Van der Waals, etc.) per retornar-nos el valor exacte en <em>kcal/mol</em>.</li>
-      <li><strong>Comparació eficient:</strong> Permetrà extreure i comparar de forma ràpida els resultats d'energia (ΔG) del fàrmac sintètic vs el compost natural per extreure'n conclusions empíriques basades en dades.</li>
+      <li><strong>Miniforge i Conda:</strong> Hem fet servir <em>Miniforge</em> com a gestor d'entorns basat en <em>Conda</em> per instal·lar i executar de manera aïllada i sense conflictes de dependències les eines de càlcul químic.</li>
+      <li><strong>UCSF ChimeraX:</strong> Programari de visualització molecular en 3D utilitzat per inspeccionar l'estructura de la proteïna 7BW1, identificar els 4 punts de docking, netejar la molècula i visualitzar el resultat final de com encaixen els lligands.</li>
+      <li><strong>Open Babel (via Conda):</strong> Eina de conversió química encarregada de preparar les estructures moleculars, afegir els àtoms d'hidrogen i les càrregues necessàries, i convertir els fitxers al format <code>.pdbqt</code> requerit.</li>
+      <li><strong>QuickVina / QVina (via Conda):</strong> Motor de càlcul optimitzat encarregat d'executar les simulacions de docking sobre els 4 punts de la proteïna, avaluant les diferents orientacions i calculant l'afinitat en <em>kcal/mol</em>.</li>
+      <li><strong>Per a què servirà el codi que farem:</strong> El nostre script automatitzarà tot aquest flux de treball. En lloc de fer els càlculs d'un en un manualment, el codi automatitzarà la preparació de fitxers amb Open Babel, llançarà les simulacions de QVina sobre cadascun dels 4 punts de docking i extraurà els valors d'energia (&Delta;G) per comparar de forma ràpida i precisa el fàrmac sintètic respecte al natural.</li>
     </ul>
 
-    <div class="text-end text-muted mt-4" style="font-size: 0.85rem;">
-      <em>Fonts consultades: Protein Data Bank (PDB) & National Library of Medicine USA.</em>
+    <!-- Secció 6: Bibliografia APA 7 -->
+    <h4 class="section-title"><i class="fa-solid fa-book-bookmark me-2"></i> 6. Referències bibliogràfiques (APA 7a edició)</h4>
+    <div class="mt-3">
+      <p class="apa-reference">
+        Buț, M.-G., Tero-Vescan, A., Pușcaș, A., Jîtcă, G., &amp; Marc, G. (2024). Exploring the inhibitory potential of phytosterols β-sitosterol, stigmasterol, and campesterol on 5-alpha reductase activity in the human prostate: An in vitro and in silico approach. <em>Plants</em>, <em>13</em>(22), 3146. https://doi.org/10.3390/plants13223146
+      </p>
+      <p class="apa-reference">
+        Xiao, Q., Wang, L., Supekar, S., Shen, T., Liu, H., Ye, F., Huang, J., Fan, H., Wei, Z., &amp; Zhang, C. (2020). Structure of human steroid 5α-reductase 2 with the anti-androgen drug finasteride [Conjunt de dades PDB ID: 7BW1]. <em>Nature Communications</em>, <em>11</em>(1), 5430. https://doi.org/10.1038/s41467-020-19249-z
+      </p>
     </div>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
